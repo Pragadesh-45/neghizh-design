@@ -1,0 +1,36 @@
+<!-- @dsCard group="Colors" -->
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="../neghizh.css">
+<style>
+  body{margin:0;background:#000;font-family:var(--font-body);padding:18px;display:flex;gap:14px}
+  .pane{flex:1;border-radius:16px;padding:18px 20px;border:1px solid;position:relative;overflow:hidden}
+  .pane.dark{background:#0A0707;border-color:rgba(255,255,255,.08)}
+  .pane.light{background:#FAF6F4;border-color:rgba(0,0,0,.08)}
+  .tag{font-family:var(--font-head);font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+  .dark .tag{color:#5A4A4A}.light .tag{color:#A88585}
+  .dot{width:5px;height:5px;border-radius:50%}
+  h3{font-family:var(--font-head);font-weight:800;letter-spacing:-.03em;font-size:22px;margin:0 0 6px}
+  .dark h3{color:#F0E8E8}.light h3{color:#1A0E0E}
+  .grad{background:linear-gradient(135deg,#C23B3B,#E06040);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  p{font-size:12px;line-height:1.55;font-weight:300;margin:0 0 14px}
+  .dark p{color:#9A8585}.light p{color:#6B4B4B}
+  .btn{display:inline-block;background:linear-gradient(135deg,#C23B3B,#A02828);color:#fff;font-family:var(--font-head);font-weight:600;font-size:12px;padding:8px 16px;border-radius:10px}
+  .swrow{display:flex;gap:5px;margin-top:14px}
+  .s{width:26px;height:26px;border-radius:7px;border:1px solid rgba(128,128,128,.25)}
+</style></head><body>
+<div class="pane dark">
+  <div class="tag"><span class="dot" style="background:#C23B3B"></span>Dark · default</div>
+  <h3>Your body remembers <span class="grad">how to move.</span></h3>
+  <p>The signature canvas — near-black warm with one decisive brick-red.</p>
+  <span class="btn">Join waitlist</span>
+  <div class="swrow"><div class="s" style="background:#0A0707"></div><div class="s" style="background:#120D0D"></div><div class="s" style="background:#1A1111"></div><div class="s" style="background:#C23B3B"></div><div class="s" style="background:#F0E8E8"></div></div>
+</div>
+<div class="pane light">
+  <div class="tag"><span class="dot" style="background:#B83232"></span>Light · alternative</div>
+  <h3>Your body remembers <span class="grad">how to move.</span></h3>
+  <p>The warm-cream alternative, toggled via [data-theme="light"].</p>
+  <span class="btn">Join waitlist</span>
+  <div class="swrow"><div class="s" style="background:#FAF6F4"></div><div class="s" style="background:#F2EAE8"></div><div class="s" style="background:#FFFFFF"></div><div class="s" style="background:#B83232"></div><div class="s" style="background:#1A0E0E"></div></div>
+</div>
+</body></html>

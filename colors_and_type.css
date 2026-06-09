@@ -1,0 +1,87 @@
+/* ============================================================
+   NEGHIZH — COLOR & TYPE FOUNDATIONS
+   Source of truth: neghizh-web/src/theme/tokens.ts + src/index.css
+   (Pragadesh-45/negizh-web). The product ships a DARK-default theme
+   with a light alternative, toggled via [data-theme] on <html>.
+
+   Load order:
+   @import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500&display=swap');
+   ============================================================ */
+
+/* ---------- DARK THEME · default (the signature look) ---------- */
+:root,
+:root[data-theme="dark"] {
+  --bg:        #0A0707;   /* near-black warm — page root */
+  --surface:   #120D0D;   /* first elevation — panels, sections, inputs */
+  --card:      #1A1111;   /* second elevation — cards, tags */
+  --card-2:    #201515;   /* highest — popovers, modals, tooltips */
+
+  --border:    rgba(255,255,255,0.06);   /* dividers */
+  --border-2:  rgba(255,255,255,0.10);   /* interactive outlines */
+
+  --red:       #C23B3B;   /* primary brand — CTAs, active, accents */
+  --red-dim:   #6B1F1F;   /* muted red — borders on active cards */
+  --red-light: rgba(194,59,59,0.12);  /* tinted hover fills */
+  --red-glow:  rgba(194,59,59,0.20);  /* glow accents */
+
+  --text:      #F0E8E8;   /* primary text */
+  --text-2:    #9A8585;   /* secondary — descriptions */
+  --text-3:    #5A4A4A;   /* tertiary — hints, meta */
+}
+
+/* ---------- LIGHT THEME · alternative (warm cream) ---------- */
+:root[data-theme="light"] {
+  --bg:        #FAF6F4;
+  --surface:   #F2EAE8;
+  --card:      #FFFFFF;
+  --card-2:    #FDF0EE;
+
+  --border:    rgba(0,0,0,0.07);
+  --border-2:  rgba(0,0,0,0.12);
+
+  --red:       #B83232;
+  --red-dim:   #E8B4B4;
+  --red-light: rgba(184,50,50,0.08);
+  --red-glow:  rgba(184,50,50,0.15);
+
+  --text:      #1A0E0E;
+  --text-2:    #6B4B4B;
+  --text-3:    #A88585;
+}
+
+/* ---------- THEME-INDEPENDENT TOKENS ---------- */
+:root {
+  /* secondary accents — warm orange + steel blue (body map / mesh) */
+  --red-orange:    #E06040;   /* gradient highlight / "med" severity */
+  --blue-steel:    #2D618F;   /* body-map muscle / "low" severity */
+  --blue-steel-lt: #4A90C4;   /* body-map muscle stroke / accent dot */
+
+  /* body-map illustration palette (viewer is ALWAYS dark) */
+  --body-fill:     #0C1825;
+  --muscle-fill:   #2D618F;
+  --muscle-stroke: #4A90C4;
+
+  /* gradients (verbatim from the site) */
+  --grad-text: linear-gradient(135deg, #C23B3B 0%, #E06040 40%, #D04830 70%, #C23B3B 100%);
+  --grad-btn:  linear-gradient(135deg, #C23B3B 0%, #A02828 100%); /* @kind color */
+  --grad-mark: linear-gradient(135deg, var(--red) 0%, #E06040 100%);
+
+  /* ============================================================
+     TYPE · families
+     ============================================================ */
+  --font-head: 'Inter Tight', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* ---------- TYPE · scale (from Storybook Typography) ----------
+     Heads = Inter Tight, tight tracking. Body = Inter, weight 300–400. */
+  --display-size: clamp(44px, 5vw, 76px);  /* Inter Tight 800, -0.04em, lh 1.02 */
+  --h1-size:      clamp(22px, 3vw, 32px);  /* Inter Tight 700, -0.03em */
+  --h2-size:      clamp(28px, 4vw, 46px);  /* Inter Tight 800, -0.04em, lh 1.10 */
+  --h3-size:      20px;                    /* Inter Tight 700, -0.02em */
+  --h4-size:      16px;                    /* Inter Tight 600, -0.01em */
+  --body-l-size:  18px;                    /* Inter 300, lh 1.65 */
+  --body-m-size:  14px;                    /* Inter 400, lh 1.6 */
+  --body-s-size:  13px;                    /* Inter 300–400, lh 1.65 */
+  --caption-size: 12px;                    /* Inter 400 */
+  --label-size:   11px;                    /* +0.10em UPPERCASE eyebrow */
+}

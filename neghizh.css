@@ -1,0 +1,194 @@
+/* ============================================================
+   NEGHIZH DESIGN SYSTEM — neghizh.css
+   The full token + component stylesheet. Depends on colors_and_type.css
+   for the color/type variables (or paste the :root from there above this).
+   Load order:
+     1. Google Fonts (Inter Tight + Inter)
+     2. colors_and_type.css
+     3. neghizh.css
+   ============================================================ */
+
+:root {
+  /* ---------- RADIUS ---------- */
+  --r-xs:  2px;    /* seek bars */
+  --r-sm:  6px;    /* tags */
+  --r-md:  8px;    /* badges, inputs, icon buttons */
+  --r-lg:  10px;   /* buttons */
+  --r-xl:  12px;   /* small cards, stat cards */
+  --r-2xl: 14px;   /* standard cards */
+  --r-3xl: 16px;   /* body map */
+  --r-4xl: 20px;   /* glass cards, modals */
+  --r-pill: 50px;  /* pills, chips */
+
+  /* ---------- SPACING ---------- */
+  --sp-xs:  4px;
+  --sp-sm:  8px;
+  --sp-md:  12px;
+  --sp-lg:  16px;
+  --sp-xl:  20px;
+  --sp-2xl: 24px;
+  --sp-3xl: 32px;
+  --sp-4xl: 48px;
+  --sp-5xl: 64px;
+
+  /* ---------- SHADOWS ---------- */
+  --shadow-nav:    0 1px 0 var(--border), 0 4px 24px rgba(0,0,0,0.06);
+  --shadow-card:   inset 0 1px 0 rgba(255,255,255,0.9), 0 2px 12px rgba(0,0,0,0.05);
+  --shadow-btn:    0 3px 16px rgba(184,50,50,0.20), 0 1px 3px rgba(184,50,50,0.12);
+  --shadow-btn-hv: 0 6px 24px rgba(184,50,50,0.28), 0 2px 6px rgba(184,50,50,0.16);
+  --shadow-modal:  inset 0 1px 0 rgba(255,255,255,0.8), 0 32px 80px rgba(0,0,0,0.12), 0 0 40px rgba(184,50,50,0.06);
+  --shadow-glass:  inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 40px rgba(0,0,0,0.08);
+  --shadow-stat:   inset 0 1px 0 rgba(255,255,255,0.8), 0 4px 24px rgba(0,0,0,0.06);
+
+  /* ---------- TRANSITIONS ---------- */
+  --t-fast: all 0.15s ease;   /* @kind other */ /* interactive elements */
+  --t-med:  all 0.2s ease;    /* @kind other */ /* inputs, shadow changes */
+  --t-slow: all 0.3s ease;    /* @kind other */ /* panel slides, theme */
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes pulse-dot  { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.75)} }
+@keyframes fadeUp     { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes aurora     { 0%,100%{transform:translate(0,0) scale(1)} 33%{transform:translate(30px,-20px) scale(1.05)} 66%{transform:translate(-20px,15px) scale(.97)} }
+@keyframes gradshift  { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+@keyframes breathe    { 0%,100%{transform:scale(1)} 50%{transform:scale(1.05)} }
+@keyframes slideUp    { from{transform:translateY(100%)} to{transform:translateY(0)} }
+@keyframes spin       { to{transform:rotate(360deg)} }
+@keyframes pop        { 0%{transform:scale(.8);opacity:0} 60%{transform:scale(1.1)} 100%{transform:scale(1);opacity:1} }
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   ============================================================ */
+.t-display{font-family:var(--font-head);font-size:clamp(44px,5vw,76px);font-weight:800;letter-spacing:-0.04em;line-height:1.02}
+.t-h1    {font-family:var(--font-head);font-size:clamp(22px,3vw,32px);font-weight:700;letter-spacing:-0.03em;line-height:1}
+.t-h2    {font-family:var(--font-head);font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-0.04em;line-height:1.1}
+.t-h3    {font-family:var(--font-head);font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.t-h4    {font-family:var(--font-head);font-size:18px;font-weight:700;letter-spacing:-0.02em;line-height:1.2}
+.t-label {font-family:var(--font-head);font-size:11px;font-weight:800;letter-spacing:0.10em;text-transform:uppercase;line-height:1}
+.t-btn   {font-family:var(--font-head);font-size:14px;font-weight:600;letter-spacing:-0.01em}
+.t-body-l{font-family:var(--font-body);font-size:18px;font-weight:300;line-height:1.65}
+.t-body-m{font-family:var(--font-body);font-size:15px;font-weight:400;line-height:1.6}
+.t-body-s{font-family:var(--font-body);font-size:13px;font-weight:400;line-height:1.65}
+.t-caption{font-family:var(--font-body);font-size:12px;font-weight:400;line-height:1.6}
+.t-tiny  {font-family:var(--font-body);font-size:10px;font-weight:400;line-height:1}
+
+.t-grad{
+  background:var(--grad-text); background-size:200% 200%;
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+  animation:gradshift 6s ease infinite;
+}
+.t-grad-static{
+  background:var(--grad-text);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:var(--font-head);font-size:14px;font-weight:500;letter-spacing:-0.01em;
+  border:none;cursor:pointer;transition:var(--t-fast);border-radius:var(--r-lg);
+  padding:12px 24px;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--grad-btn);color:#fff;box-shadow:var(--shadow-btn)}
+.btn-primary:hover{opacity:.9;box-shadow:var(--shadow-btn-hv);transform:translateY(-1px)}
+.btn-secondary{background:transparent;border:1.5px solid var(--border-2);color:var(--text-2)}
+.btn-secondary:hover{color:var(--text);border-color:var(--text-3)}
+.btn-ghost{background:rgba(0,0,0,0.04);border:1.5px solid var(--border-2);color:var(--text);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(0,0,0,0.07);border-color:var(--text-3)}
+.btn-red-accent{background:var(--red-light);border:1.5px solid rgba(184,50,50,0.22);color:var(--red)}
+.btn-red-accent:hover{background:rgba(184,50,50,0.14);border-color:rgba(184,50,50,0.35)}
+.btn-sm{padding:8px 14px;font-size:12px;border-radius:var(--r-md)}
+.btn-lg{padding:15px 32px;font-size:16px;border-radius:var(--r-lg)}
+.btn-full{width:100%}
+.btn-icon{width:36px;height:36px;padding:0;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--border);color:var(--text-2)}
+.btn-icon:hover{background:var(--card);color:var(--text)}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-2xl);padding:var(--sp-xl);box-shadow:var(--shadow-card)}
+.card-surface{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-2xl);padding:var(--sp-xl)}
+.card-glass{background:rgba(255,255,255,0.7);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(0,0,0,0.08);border-radius:var(--r-4xl);padding:var(--sp-2xl);box-shadow:var(--shadow-glass)}
+.card-stat{background:var(--card);border:1px solid var(--border);border-radius:var(--r-xl);padding:var(--sp-lg);box-shadow:var(--shadow-stat)}
+
+/* ============================================================
+   INPUTS
+   ============================================================ */
+.input{
+  width:100%;background:var(--card);border:1.5px solid var(--border-2);border-radius:var(--r-lg);
+  padding:12px 14px;font-size:16px;color:var(--text);font-family:var(--font-body);
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.input:focus{border-color:var(--red-dim);box-shadow:0 0 0 3px var(--red-light)}
+.input::placeholder{color:var(--text-3)}
+.input-inline{flex:1;border-right:none;border-radius:var(--r-lg) 0 0 var(--r-lg)}
+
+/* ============================================================
+   BADGES / PILLS / CHIPS
+   ============================================================ */
+.badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-head);font-size:11px;font-weight:500;letter-spacing:0.02em;padding:4px 10px;border-radius:var(--r-md)}
+.badge-red{background:var(--red-light);border:1px solid rgba(184,50,50,0.22);color:var(--red)}
+.badge-surface{background:var(--surface);border:1px solid var(--border);color:var(--text-2)}
+.badge-green{background:rgba(45,122,79,0.08);border:1px solid rgba(45,122,79,0.2);color:var(--green)}
+.badge-blue{background:rgba(45,97,220,0.08);border:1px solid rgba(45,97,220,0.2);color:var(--blue)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-family:var(--font-head);font-size:12px;font-weight:500;padding:5px 12px;border-radius:var(--r-pill)}
+.pill-red{background:var(--red-light);border:1px solid rgba(184,50,50,0.22);color:var(--red)}
+.chip,.muscle-chip{display:inline-flex;align-items:center;gap:5px;background:var(--red-light);border:1px solid rgba(184,50,50,0.2);border-radius:var(--r-pill);padding:4px 10px;font-size:11px;color:var(--red);font-weight:500;font-family:var(--font-head)}
+
+/* ============================================================
+   MISC PRIMITIVES
+   ============================================================ */
+.pulse-dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse-dot 2.5s ease-in-out infinite;box-shadow:0 0 10px rgba(184,50,50,0.5);display:inline-block;flex-shrink:0}
+.progress-track{height:4px;background:var(--surface);border-radius:2px;overflow:hidden;width:100%}
+.progress-fill{height:100%;background:var(--grad-btn);border-radius:2px;transition:width .8s ease}
+.progress-track-lg{height:8px;background:var(--surface);border-radius:4px;overflow:hidden}
+.progress-fill-lg{height:100%;background:var(--grad-btn);border-radius:4px;transition:width 1.2s ease}
+.eyebrow{font-size:11px;color:var(--text-3);letter-spacing:0.10em;text-transform:uppercase;font-family:var(--font-body);display:flex;align-items:center;gap:6px}
+.divider{height:1px;background:var(--border);width:100%}
+.spinner{width:40px;height:40px;border:3px solid var(--surface);border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite}
+
+/* ============================================================
+   NAV
+   ============================================================ */
+.nav{
+  position:sticky;top:0;z-index:100;height:56px;padding:0 32px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:linear-gradient(180deg,rgba(250,246,244,.92) 0%,rgba(250,246,244,.80) 100%);
+  backdrop-filter:blur(16px) saturate(180%);box-shadow:var(--shadow-nav);
+}
+
+/* ============================================================
+   MODAL (bottom sheet)
+   ============================================================ */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,0.45);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.modal-sheet{background:rgba(255,255,255,0.98);backdrop-filter:blur(24px) saturate(160%);border:1px solid rgba(0,0,0,0.09);border-radius:20px 20px 0 0;padding:24px 24px 48px;width:100%;max-width:480px;box-shadow:var(--shadow-modal);animation:slideUp .28s ease}
+.modal-handle{width:32px;height:3px;background:var(--border-2);border-radius:2px;margin:0 auto 20px}
+
+/* ============================================================
+   TIMER RING (session countdown)
+   ============================================================ */
+.timer-ring-wrap{position:relative;width:110px;height:110px}
+.timer-ring-wrap svg{position:absolute;top:0;left:0;transform:rotate(-90deg)}
+.timer-ring-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:32px;font-weight:800;letter-spacing:-.04em;color:var(--text)}
+
+/* ============================================================
+   STRETCH CARD (session)
+   ============================================================ */
+.stretch-card{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px}
+.stretch-emoji-lg{font-size:80px;animation:breathe 3s ease-in-out infinite;display:block;margin-bottom:16px}
+
+/* ============================================================
+   DECORATIVE — noise + aurora
+   ============================================================ */
+.noise{
+  position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.025;
+}
+.aurora-blob{position:absolute;border-radius:50%;filter:blur(80px);animation:aurora 12s ease-in-out infinite;pointer-events:none}

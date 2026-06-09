@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="../neghizh.css">
+<style>
+  body{margin:0;background:var(--bg);font-family:var(--font-body);padding:24px 26px}
+  .wrap{display:flex;gap:30px;flex-wrap:wrap;align-items:flex-start}
+  .col{display:flex;flex-direction:column;gap:8px;width:300px}
+  .lab{font-size:10px;color:var(--text-3);font-family:var(--font-head)}
+</style></head><body>
+<div class="wrap">
+  <div class="col">
+    <input class="input" type="text" placeholder="your@email.com">
+    <div class="lab">.input — default</div>
+  </div>
+  <div class="col">
+    <input class="input" type="text" value="you@desk.co" style="border-color:var(--red-dim);box-shadow:0 0 0 3px var(--red-light)">
+    <div class="lab">.input:focus — red-dim ring</div>
+  </div>
+  <div class="col">
+    <div style="display:flex"><input class="input input-inline" type="text" placeholder="Enter your email"><button class="btn btn-primary" style="border-radius:0 var(--r-lg) var(--r-lg) 0;white-space:nowrap">Notify me</button></div>
+    <div class="lab">inline input + button</div>
+  </div>
+</div>
+</body></html>

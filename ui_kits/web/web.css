@@ -1,0 +1,32 @@
+/* ui_kits/web/web.css — kit-local reset + animation aliases used by the real site */
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  transition:background .3s ease, color .3s ease;
+}
+.neg-root{min-height:100vh;background:var(--bg);transition:background .3s ease}
+
+/* the marketing site references these keyframe names */
+@keyframes aurora-drift{
+  0%,100%{transform:translate(0,0) scale(1)}
+  33%{transform:translate(28px,-22px) scale(1.06)}
+  66%{transform:translate(-18px,16px) scale(.96)}
+}
+@keyframes gradient-shift{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.neg-section-in{animation:fadeUp .6s ease both}
+
+/* slim scrollbar inside the preview */
+.neg-root ::-webkit-scrollbar{width:10px;height:10px}
+.neg-root ::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:6px}

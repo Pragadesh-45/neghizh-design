@@ -1,0 +1,112 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A0707"></stop>
+      <stop offset="100%" stop-color="#120D0D"></stop>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C23B3B"></stop>
+      <stop offset="55%" stop-color="#E06040"></stop>
+      <stop offset="100%" stop-color="#C23B3B"></stop>
+    </linearGradient>
+    <linearGradient id="blob1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C23B3B" stop-opacity="0.22"></stop>
+      <stop offset="100%" stop-color="#C23B3B" stop-opacity="0"></stop>
+    </linearGradient>
+    <linearGradient id="blob2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D618F" stop-opacity="0.14"></stop>
+      <stop offset="100%" stop-color="#2D618F" stop-opacity="0"></stop>
+    </linearGradient>
+    <linearGradient id="borderLine" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="transparent"></stop>
+      <stop offset="30%" stop-color="#C23B3B" stop-opacity="0.6"></stop>
+      <stop offset="70%" stop-color="#E06040" stop-opacity="0.4"></stop>
+      <stop offset="100%" stop-color="transparent"></stop>
+    </linearGradient>
+    <filter id="blur1">
+      <feGaussianBlur stdDeviation="60"></feGaussianBlur>
+    </filter>
+    <filter id="blur2">
+      <feGaussianBlur stdDeviation="50"></feGaussianBlur>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"></feTurbulence>
+      <feColorMatrix type="saturate" values="0"></feColorMatrix>
+    </filter>
+    <clipPath id="card">
+      <rect width="1200" height="630" rx="0"></rect>
+    </clipPath>
+  </defs>
+
+  
+  <rect width="1200" height="630" fill="url(#bg)"></rect>
+
+  
+  <rect width="1200" height="630" filter="url(#grain)" opacity="0.035"></rect>
+
+  
+  <ellipse cx="180" cy="200" rx="420" ry="340" fill="url(#blob1)" filter="url(#blur1)"></ellipse>
+
+  
+  <ellipse cx="1050" cy="480" rx="360" ry="280" fill="url(#blob2)" filter="url(#blur2)"></ellipse>
+
+  
+  <rect width="1200" height="630" fill="none" opacity="0.4">
+    
+  </rect>
+
+  
+  <rect x="0" y="0" width="1200" height="2" fill="url(#borderLine)"></rect>
+
+  
+  <rect x="0" y="628" width="1200" height="2" fill="url(#borderLine)"></rect>
+
+  
+  <text x="80" y="118" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="700" font-size="28" fill="#F0E8E8" letter-spacing="-0.5">Neghizh</text>
+  <text x="196" y="118" font-family="&#39;Inter&#39;, system-ui, sans-serif" font-weight="400" font-size="22" fill="#5A4A4A">நெகிழ்</text>
+
+  
+  <circle cx="80" cy="148" r="5" fill="#C23B3B" opacity="0.9"></circle>
+  <text x="95" y="153" font-family="&#39;Inter&#39;, system-ui, sans-serif" font-size="13" fill="#5A4A4A" letter-spacing="1.5">FOR DESK WORKERS</text>
+
+  
+  <text x="80" y="260" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="800" font-size="72" fill="#F0E8E8" letter-spacing="-2">Your body</text>
+  <text x="80" y="348" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="800" font-size="72" letter-spacing="-2">
+    <tspan fill="url(#redGrad)">remembers how</tspan>
+  </text>
+  <text x="80" y="436" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="800" font-size="72" fill="#F0E8E8" letter-spacing="-2">to move.</text>
+
+  
+  <rect x="80" y="490" width="148" height="48" rx="10" fill="#1A1111" stroke="#6B1F1F" stroke-width="1"></rect>
+  <text x="154" y="520" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="700" font-size="15" fill="#C23B3B" text-anchor="middle" letter-spacing="-0.3">37 muscle groups</text>
+
+  <rect x="244" y="490" width="148" height="48" rx="10" fill="#1A1111" stroke="#2D3A44" stroke-width="1"></rect>
+  <text x="318" y="520" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="700" font-size="15" fill="#9A8585" text-anchor="middle" letter-spacing="-0.3">120+ stretches</text>
+
+  <rect x="408" y="490" width="120" height="48" rx="10" fill="#1A1111" stroke="#2D3A44" stroke-width="1"></rect>
+  <text x="468" y="520" font-family="&#39;Inter Tight&#39;, system-ui, sans-serif" font-weight="700" font-size="15" fill="#9A8585" text-anchor="middle" letter-spacing="-0.3">5 min / day</text>
+
+  
+  <text x="1120" y="580" font-family="&#39;Inter&#39;, system-ui, sans-serif" font-size="16" fill="#5A4A4A" text-anchor="end" letter-spacing="0.5">neghizh.com</text>
+
+  
+  <g opacity="0.07" transform="translate(820, 60)">
+    
+    <ellipse cx="160" cy="60" rx="48" ry="52" fill="#2D618F"></ellipse>
+    
+    <rect x="140" y="108" width="40" height="30" rx="8" fill="#2D618F"></rect>
+    
+    <rect x="96" y="135" width="128" height="170" rx="18" fill="#245280"></rect>
+    
+    <ellipse cx="84" cy="158" rx="38" ry="34" fill="#2D618F"></ellipse>
+    <ellipse cx="236" cy="158" rx="38" ry="34" fill="#2D618F"></ellipse>
+    
+    <rect x="52" y="186" width="36" height="120" rx="16" fill="#1C4270"></rect>
+    <rect x="232" y="186" width="36" height="120" rx="16" fill="#1C4270"></rect>
+    
+    <rect x="96" y="300" width="128" height="60" rx="14" fill="#1C4270"></rect>
+    
+    <rect x="98" y="352" width="52" height="160" rx="20" fill="#143358"></rect>
+    <rect x="170" y="352" width="52" height="160" rx="20" fill="#143358"></rect>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Components" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="../neghizh.css">
+<style>
+  body{margin:0;background:var(--bg);font-family:var(--font-body);padding:26px;display:flex;gap:40px;align-items:center;flex-wrap:wrap}
+  .col{display:flex;flex-direction:column;gap:16px;width:300px}
+  .lab{font-size:10px;color:var(--text-3);font-family:var(--font-head);margin-top:6px}
+  .ring{display:flex;gap:26px}
+  .ringit{text-align:center}
+</style></head><body>
+<div class="col">
+  <div><div class="progress-track"><div class="progress-fill" style="width:65%"></div></div><div class="lab">.progress-track + .progress-fill (65%)</div></div>
+  <div><div class="progress-track-lg"><div class="progress-fill-lg" style="width:35%"></div></div><div class="lab">.progress-track-lg (35%)</div></div>
+</div>
+<div class="ring">
+  <div class="ringit">
+    <div class="timer-ring-wrap"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="var(--surface)" stroke-width="5"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--red)" stroke-width="5" stroke-dasharray="301.6" stroke-dashoffset="75" stroke-linecap="round"/></svg><div class="timer-ring-num">23</div></div>
+    <div class="lab">timer ring · 75%</div>
+  </div>
+  <div class="ringit">
+    <div class="timer-ring-wrap"><svg width="110" height="110"><circle cx="55" cy="55" r="48" fill="none" stroke="var(--surface)" stroke-width="5"/><circle cx="55" cy="55" r="48" fill="none" stroke="var(--red)" stroke-width="5" stroke-dasharray="301.6" stroke-dashoffset="200" stroke-linecap="round"/></svg><div class="timer-ring-num">8</div></div>
+    <div class="lab">timer ring · 33%</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,145 @@
+/* ui_kits/app/app.css — kit-local layout on top of the shared neghizh.css */
+
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{
+  background:
+    radial-gradient(1200px 700px at 75% -5%, rgba(208,80,48,0.10), transparent 60%),
+    radial-gradient(900px 600px at 10% 110%, rgba(184,50,50,0.08), transparent 55%),
+    var(--bg);
+  font-family:var(--font-body);color:var(--text);
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;padding:32px;gap:40px;flex-wrap:wrap;
+}
+
+/* ---------- phone shell ---------- */
+.phone{
+  width:390px;height:844px;flex-shrink:0;
+  background:var(--bg);
+  border-radius:54px;
+  padding:13px;
+  box-shadow:
+    0 2px 1px 2px rgba(0,0,0,0.55),
+    0 0 0 13px #15100f,
+    0 0 0 15px #2a2120,
+    0 50px 100px -20px rgba(60,20,20,0.45);
+  position:relative;
+}
+.phone-screen{
+  width:100%;height:100%;
+  background:var(--bg);
+  border-radius:42px;
+  overflow:hidden;position:relative;
+  display:flex;flex-direction:column;
+}
+.notch{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:122px;height:32px;background:#15100f;border-radius:0 0 18px 18px;z-index:60;
+}
+
+/* ---------- status bar ---------- */
+.statusbar{
+  height:50px;flex-shrink:0;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:0 28px 6px;z-index:40;position:relative;
+  font-family:var(--font-head);
+}
+.statusbar .time{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.statusbar .icons{display:flex;gap:6px;align-items:center;color:var(--text)}
+
+/* ---------- screen scroll body ---------- */
+.screen{flex:1;overflow-y:auto;overflow-x:hidden;position:relative}
+.screen::-webkit-scrollbar{width:0}
+.pad{padding:8px 22px 28px}
+
+/* ---------- bottom tab bar ---------- */
+.tabbar{
+  flex-shrink:0;height:84px;
+  display:flex;align-items:flex-start;justify-content:space-around;
+  padding:12px 18px 0;
+  background:linear-gradient(180deg,rgba(250,246,244,.75),rgba(250,246,244,.96));
+  backdrop-filter:blur(18px) saturate(180%);
+  border-top:1px solid var(--border);
+  position:relative;z-index:30;
+}
+.tab{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  border:none;background:none;cursor:pointer;padding:6px 14px;border-radius:var(--r-lg);
+  color:var(--text-3);transition:var(--t-fast);font-family:var(--font-head);
+}
+.tab .ico{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.tab .ico svg{width:23px;height:23px;stroke-width:1.9}
+.tab .lbl{font-size:10px;font-weight:600;letter-spacing:.01em}
+.tab.active{color:var(--red)}
+
+/* ---------- generic helpers ---------- */
+.col{display:flex;flex-direction:column}
+.rowb{display:flex;align-items:center;justify-content:space-between}
+.muted{color:var(--text-2)}
+.muted3{color:var(--text-3)}
+.fade-up{animation:fadeUp .45s ease both}
+.appbar{display:flex;align-items:center;gap:12px;padding:6px 22px 4px}
+.iconbtn{width:38px;height:38px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--t-fast);flex-shrink:0}
+.iconbtn:hover{background:var(--card);color:var(--text)}
+.iconbtn svg{width:20px;height:20px}
+
+/* ---------- caption rail under phone ---------- */
+.kit-caption{max-width:300px;align-self:center}
+.kit-caption h1{font-family:var(--font-head);font-size:26px;font-weight:800;letter-spacing:-.03em;margin:0 0 4px}
+.kit-caption h1 span{color:var(--red)}
+.kit-caption p{font-size:13.5px;line-height:1.65;color:var(--text-2);margin:0 0 18px}
+.kit-caption .hint{font-size:12px;color:var(--text-3);display:flex;gap:8px;align-items:flex-start;margin-bottom:8px}
+.kit-caption .hint b{color:var(--red);font-family:var(--font-head);font-weight:700}
+
+/* selectable list row (onboarding) */
+.opt{
+  display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--border-2);border-radius:var(--r-2xl);
+  padding:15px 16px;transition:var(--t-fast);font-family:var(--font-body);color:var(--text);
+}
+.opt:hover{border-color:var(--text-3)}
+.opt.sel{border-color:var(--red);background:var(--red-light);box-shadow:0 0 0 3px var(--red-light)}
+.opt .ot{font-family:var(--font-head);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.opt .od{font-size:12px;color:var(--text-2);margin-top:1px}
+.opt .oe{font-size:24px;width:30px;text-align:center;flex-shrink:0}
+.opt .chk{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--border-2);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--t-fast)}
+.opt.sel .chk{background:var(--red);border-color:var(--red);color:#fff}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal .dow{font-family:var(--font-head);font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--text-3);text-align:center;text-transform:uppercase;padding-bottom:2px}
+.cal .day{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:12px;font-weight:600;color:var(--text-2);background:var(--surface)}
+.cal .day.done{background:var(--grad-btn);color:#fff;box-shadow:var(--shadow-btn)}
+.cal .day.partial{background:var(--red-light);color:var(--red);border:1px solid rgba(184,50,50,.25)}
+.cal .day.empty{background:transparent}
+.cal .day.today{outline:2px solid var(--red);outline-offset:1px}
+
+/* ---------- launch / splash screen ---------- */
+.launch{
+  position:absolute;inset:0;z-index:90;cursor:pointer;
+  background:
+    radial-gradient(120% 80% at 50% 18%, #FFFFFF 0%, var(--bg) 46%, var(--card-2) 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow:hidden;animation:fadeUp .5s ease both;
+}
+.launch-center{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 32px}
+.launch-mark{margin-bottom:18px;animation:breathe 4s ease-in-out infinite}
+.launch-ta{font-family:var(--font-head);font-weight:700;font-size:30px;letter-spacing:0;line-height:1}
+.launch-word{
+  font-family:var(--font-head);font-weight:700;font-size:46px;letter-spacing:-.04em;
+  color:var(--text);line-height:1;animation:fadeUp .6s ease both .15s}
+.launch-word span{color:var(--red)}
+.launch-tag{
+  font-family:var(--font-head);font-size:11px;font-weight:600;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--text-3);margin-top:16px;
+  animation:fadeUp .6s ease both .3s}
+.launch-foot{position:absolute;left:0;right:0;bottom:46px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:18px}
+.launch-load{width:128px;height:3px;border-radius:2px;background:var(--surface);overflow:hidden}
+.launch-load span{display:block;height:100%;border-radius:2px;background:var(--grad-bar)}
+.launch-sig{color:var(--text-3);letter-spacing:.14em}
+
+/* ---------- lighter type inside the app (per brand refresh) ---------- */
+.phone .t-display{font-weight:700}
+.phone .t-h2{font-weight:600}
+.phone .t-h3,.phone .t-h4{font-weight:600}
+.phone .t-label{font-weight:600}

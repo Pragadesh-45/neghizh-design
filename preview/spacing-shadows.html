@@ -1,0 +1,20 @@
+<!-- @dsCard group="Spacing" -->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css"><link rel="stylesheet" href="../neghizh.css">
+<style>
+  body{margin:0;background:var(--bg);font-family:var(--font-body);padding:30px 26px}
+  .row{display:flex;gap:26px;flex-wrap:wrap}
+  .it{display:flex;flex-direction:column;align-items:center;gap:12px;width:130px}
+  .blk{width:110px;height:62px;background:var(--card);border:1px solid var(--border);border-radius:var(--r-2xl)}
+  .lab{font-size:10px;color:var(--text-3);text-align:center;line-height:1.4}
+  .lab b{color:var(--text);font-family:var(--font-head);font-weight:600;display:block;font-size:11px}
+</style></head><body>
+<div class="row">
+  <div class="it"><div class="blk" style="box-shadow:var(--shadow-card)"></div><div class="lab"><b>--shadow-card</b>raised paper + inset top</div></div>
+  <div class="it"><div class="blk" style="box-shadow:var(--shadow-stat)"></div><div class="lab"><b>--shadow-stat</b>stat cards</div></div>
+  <div class="it"><div class="blk" style="box-shadow:var(--shadow-glass)"></div><div class="lab"><b>--shadow-glass</b>glass / hero</div></div>
+  <div class="it"><div class="blk" style="background:var(--grad-btn);box-shadow:var(--shadow-btn);border:none"></div><div class="lab"><b>--shadow-btn</b>red glow (primary)</div></div>
+  <div class="it"><div class="blk" style="box-shadow:var(--shadow-modal)"></div><div class="lab"><b>--shadow-modal</b>deep + red bloom</div></div>
+</div>
+</body></html>
